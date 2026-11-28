@@ -1,0 +1,1350 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172033">
+<title>Handball Jugend-Ergebnisrechner</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f3f8;
+    margin: 0;
+    padding: 10px;
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    margin: auto;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.1);
+}
+
+h2 { text-align:center; color:#333; margin-top:5px; }
+h3 { text-align:center; margin:5px 0 12px; color:#333; }
+.hidden { display:none !important; }
+
+.screen { text-align:center; padding:35px 10px; }
+.screen p { color:#555; line-height:1.5; }
+.start-logo { font-size:55px; margin-bottom:15px; }
+
+.setup-input {
+    
+.setup-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 12px auto 22px;
+}
+
+.setup-counter button {
+    width: 55px;
+    height: 55px;
+    border: none;
+    border-radius: 10px;
+    background: #007bff;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.setup-counter button:active {
+    opacity: 0.7;
+}
+
+.setup-counter input {
+    width: 75px;
+    height: 55px;
+    border: 2px solid #bbb;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.setup-counter input::-webkit-inner-spin-button,
+.setup-counter input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.setup-counter input {
+    -moz-appearance: textfield;
+}
+
+display:block;
+    width:100%;
+    max-width:280px;
+    margin:8px auto 20px;
+    padding:12px;
+    font-size:20px;
+    text-align:center;
+    border:1px solid #bbb;
+    border-radius:7px;
+}
+
+.btn-main {
+    border:none;
+    border-radius:7px;
+    padding:14px 25px;
+    background:#007bff;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    touch-action:manipulation;
+}
+
+.btn-start { background:#198754; min-width:200px; }
+
+.score-board {
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:#172033;
+    color:white;
+    padding:24px 8px;
+    border-radius:10px;
+    text-align:center;
+    margin-bottom:18px;
+}
+
+.score-row {
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    gap:5px;
+}
+
+.score-team {
+    width:30%;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.score-display {
+    font-size:24px;
+    font-weight:bold;
+    color:#00ff76;
+    font-family:monospace;
+}
+
+.score-sub { color:#ccc; font-size:12px; margin-top:8px; }
+
+.common-info {
+    margin-top:10px;
+    padding:8px;
+    background:#303c52;
+    border-radius:6px;
+    color:#fff;
+    font-size:13px;
+}
+
+.teams-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.team-column {
+    background:#f8f9fc;
+    padding:10px;
+    border-radius:8px;
+    border-top:5px solid #007bff;
+    min-width:0;
+}
+
+.team-column.gast { border-top-color:#dc3545; }
+
+.team-settings {
+    text-align:center;
+    background:#e9edf3;
+    padding:9px;
+    border-radius:6px;
+    margin-bottom:12px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.player-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:3px;
+    padding:6px 0;
+    border-bottom:1px solid #e5e5e5;
+}
+
+.player-input {
+    width:100%;
+    min-width:0;
+    flex:1;
+    padding:8px 5px;
+    font-size:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.counter-controls {
+    display:flex;
+    align-items:center;
+    gap:4px;
+}
+
+.btn-counter {
+    width:34px;
+    height:36px;
+    border:none;
+    border-radius:5px;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    touch-action:manipulation;
+}
+
+.btn-minus { background:#ddd; color:#222; }
+.btn-plus { background:#007bff; color:white; }
+.gast .btn-plus { background:#dc3545; }
+
+.tore-display {
+    width:23px;
+    text-align:center;
+    font-weight:bold;
+    font-size:17px;
+}
+
+.tore-display.has-scored { color:#198754; }
+
+.footer-controls {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+}
+
+.btn-reset {
+    border:none;
+    border-radius:6px;
+    padding:12px 15px;
+    background:#dc3545;
+    color:white;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.btn-end {
+    background:#dc3545;
+    font-weight:bold;
+    padding:14px 20px;
+    font-size:16px;
+}
+
+.btn-save {
+    background:#198754;
+    font-weight:bold;
+    padding:14px 20px;
+    font-size:16px;
+}
+
+.save-info {
+    text-align:center;
+    font-size:12px;
+    color:#666;
+    margin-top:8px;
+}
+
+button:active { opacity:.75; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+
+
+@media(max-width:600px) {
+
+    .container {
+        padding: 6px;
+    }
+
+    /* Heim und Gast immer nebeneinander */
+    .teams-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    .team-column {
+        min-width: 0;
+        padding: 5px;
+        overflow: hidden;
+    }
+
+    .team-column h3 {
+        font-size: 14px;
+        margin: 5px 0 8px;
+    }
+
+    .team-settings {
+        font-size: 11px;
+        padding: 6px 2px;
+    }
+
+    /* Hauptergebnis immer in einer Zeile */
+    .score-board {
+        padding: 10px 4px;
+        margin-bottom: 12px;
+    }
+
+    .score-board > .score-row:first-child {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 2px;
+    }
+
+    .score-team {
+        width: 24%;
+        flex: 0 0 24%;
+        font-size: 20px;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .score-display {
+        flex: 1;
+        min-width: 0;
+        font-size: clamp(18px, 6vw, 27px);
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    .score-sub {
+        font-size: 10px;
+    }
+
+    /* Klassisches Ergebnis und Torschützen */
+    .score-board > .score-row:nth-child(4){
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 3px;
+        font-size: 9px;
+    }
+
+    #details-heim,
+    #details-gast {
+        font-size: 9px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    #board-klassisch {
+        white-space: nowrap;
+    }
+
+    .common-info {
+        font-size: 10px;
+        padding: 6px 3px;
+    }
+
+    /* Spielernamen und Torzähler kompakter */
+    .player-row {
+        gap: 2px;
+        padding: 5px 0;
+    }
+
+    .player-input {
+        min-width: 0;
+        width: 100%;
+        padding: 7px 2px;
+        font-size: 12px;
+    }
+
+    .counter-controls {
+        gap: 1px;
+        flex-shrink: 0;
+    }
+
+    .btn-counter {
+        width: 23px;
+        height: 30px;
+        font-size: 16px;
+        border-radius: 4px;
+    }
+
+    .tore-display {
+        width: 17px;
+        font-size: 13px;
+    }
+
+    /* Kadergrößen-Buttons kompakter */
+    .setup-counter {
+        gap: 10px;
+    }
+
+    .setup-counter button {
+        width: 42px;
+        height: 42px;
+        font-size: 24px;
+    }
+
+    .setup-counter input {
+        width: 60px;
+        height: 42px;
+        font-size: 20px;
+    }
+
+    .footer-controls {
+        gap: 6px;
+        margin-top: 12px;
+    }
+
+    .btn-reset,
+    .btn-end,
+    .btn-save {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
+
+/* Extra schmale Smartphones */
+@media(max-width:360px) {
+
+    .container {
+        padding: 4px;
+    }
+
+    .teams-grid {
+        gap: 3px;
+    }
+
+    .team-column {
+        padding: 3px;
+    }
+
+    .player-input {
+        font-size: 11px;
+    }
+
+    .btn-counter {
+        width: 21px;
+        height: 28px;
+        font-size: 14px;
+    }
+
+    .tore-display {
+        width: 15px;
+        font-size: 12px;
+    }
+
+    .score-display {
+        font-size: 18px;
+    }
+
+    .score-team {
+        font-size: 10px;
+    }
+}
+/* ERGEBNISTAFEL – FESTE SCHRIFTGRÖSSEN */
+
+.score-board .score-team {
+    font-size: 18px !important;
+    font-weight: bold !important;
+    white-space: nowrap !important;
+}
+
+@media(max-width:600px) {
+    .score-board .score-team {
+        font-size: 17px !important;
+    }
+}
+
+@media(max-width:360px) {
+    .score-board .score-team {
+        font-size: 15px !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>Handball Jugend-Ergebnisrechner</h2>
+
+<div id="start-screen" class="screen">
+    <div class="start-logo">🤾</div>
+    <h3>Handball-Ergebnisrechner</h3>
+    <p>
+        Willkommen beim Jugend-Ergebnisrechner.
+        <br>
+        Starte ein neues Spiel, um die Mannschaften einzurichten.
+    </p>
+    <button class="btn-main btn-start" id="btn-start">
+        Spiel starten
+    </button>
+</div>
+
+<div id="setup-screen" class="screen hidden">
+    <h3>Mannschaften einrichten</h3>
+    <p>Bitte gib die Kadergröße beider Mannschaften ein.</p>
+
+
+    <label><strong>Kadergröße Heimverein</strong></label>
+    
+    <div class="setup-counter">
+        <button type="button" id="minus-heim">−</button>
+    
+        <input type="number" id="max-heim"
+        min="1" max="16" value="10" readonly>
+    
+        <button type="button" id="plus-heim">+</button>
+    </div>
+    
+    <label><strong>Kadergröße Gastverein</strong></label>
+    
+    <div class="setup-counter">
+        <button type="button" id="minus-gast">−</button>
+    
+        <input type="number" id="max-gast"
+        min="1" max="16" value="10" readonly>
+    
+        <button type="button" id="plus-gast">+</button>
+    </div>
+
+    <p id="setup-info">Heim: 10 Spieler | Gast: 10 Spieler</p>
+
+    <button class="btn-main btn-start" id="btn-spiel-starten">
+        Mannschaften übernehmen
+    </button>
+</div>
+
+<div id="game-screen" class="hidden">
+
+    <div class="score-board">
+        <div class="score-row">
+            <div class="score-team" style="color:#66b0ff">HEIM</div>
+            <div class="score-display" id="board-jugend">0 : 0</div>
+            <div class="score-team" style="color:#ff7777">GAST</div>
+        </div>
+
+        <div class="score-sub">
+            Ergebnis nach Multiplikatorregel
+        </div>
+
+        <hr style="border:0;border-top:1px solid #555;margin:12px 0">
+
+        <div class="score-row">
+            <div id="details-heim">
+                <div>Tore: 0</div>
+                <div>Schützen: 0</div>  
+            </div>
+            <div>
+                Klassisch:
+                <strong id="board-klassisch">0 : 0</strong>
+            </div>
+            <div id="details-gast">
+                <div>Tore: 0</div>
+                <div>Schützen: 0</div>
+            </div>
+        </div>
+
+        <div class="common-info" id="common-info">
+            Multiplikator Heim: 0 | Gast: 0
+        </div>
+    </div>
+
+    <div class="teams-grid">
+        <div class="team-column heim">
+            <h3>Heimverein</h3>
+            <div class="team-settings" id="info-heim"></div>
+            <div id="players-heim"></div>
+        </div>
+
+        <div class="team-column gast">
+            <h3>Gastverein</h3>
+            <div class="team-settings" id="info-gast"></div>
+            <div id="players-gast"></div>
+        </div>
+    </div>
+
+    <div class="footer-controls">
+        <button class="btn-reset" id="btn-reset-all">
+            Neues Spiel (Alles löschen)
+        </button>
+    </div>
+
+    <div class="footer-controls" id="end-section">
+        <button class="btn-main btn-end" id="btn-end-game">
+            🏁 Spiel beenden
+        </button>
+    </div>
+
+    <div class="footer-controls hidden" id="save-section">
+        <button class="btn-main btn-save" id="btn-save">
+            📥 Spielbericht als CSV speichern
+        </button>
+    </div>
+
+    <div class="save-info" id="save-info">
+        Der Spielbericht kann nach Spielende gespeichert werden.
+    </div>
+
+</div>
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const MAX_ZEILEN = 16;
+    const SPEICHER_KEY = "handballTicker_v3";
+
+    const toreHeim = {};
+    const toreGast = {};
+    const namenHeim = {};
+    const namenGast = {};
+
+    const inputMaxHeim = document.getElementById("max-heim");
+    const inputMaxGast = document.getElementById("max-gast");
+
+    const startScreen = document.getElementById("start-screen");
+    const setupScreen = document.getElementById("setup-screen");
+    const gameScreen = document.getElementById("game-screen");
+
+    let maxHeim = 10;
+    let maxGast = 10;
+
+    let spielGestartet = false;
+    let spielBeendet = false;
+
+    // -----------------------------------------
+    // LOKAL SPEICHERN
+    // -----------------------------------------
+
+    function speichereDaten() {
+
+        try {
+
+            const daten = {
+                heim: toreHeim,
+                gast: toreGast,
+                namenHeim: namenHeim,
+                namenGast: namenGast,
+                maxHeim: maxHeim,
+                maxGast: maxGast,
+                spielGestartet: spielGestartet,
+                spielBeendet: spielBeendet,
+                speicherZeit: Date.now()
+            };
+
+            localStorage.setItem(
+                SPEICHER_KEY,
+                JSON.stringify(daten)
+            );
+
+        } catch(e) {
+            console.error("Speichern fehlgeschlagen:", e);
+        }
+    }
+
+    // -----------------------------------------
+    // SPIELSTAND LADEN
+    // -----------------------------------------
+
+    function ladeSpeicher() {
+
+        try {
+
+            let gespeichert = localStorage.getItem(SPEICHER_KEY);
+
+            if (!gespeichert) {
+                gespeichert = localStorage.getItem(
+                    "handballTickerDaten_v2"
+                );
+            }
+
+            if (!gespeichert) return;
+
+            const daten = JSON.parse(gespeichert);
+
+            Object.assign(toreHeim, daten.heim || {});
+            Object.assign(toreGast, daten.gast || {});
+            Object.assign(namenHeim, daten.namenHeim || {});
+            Object.assign(namenGast, daten.namenGast || {});
+
+            inputMaxHeim.value = daten.maxHeim || 10;
+            inputMaxGast.value = daten.maxGast || 10;
+
+            maxHeim = pruefeKadergroesse(inputMaxHeim);
+            maxGast = pruefeKadergroesse(inputMaxGast);
+
+            spielGestartet = daten.spielGestartet === true;
+            spielBeendet = daten.spielBeendet === true;
+
+        } catch(e) {
+            console.error("Laden fehlgeschlagen:", e);
+        }
+    }
+
+    // -----------------------------------------
+    // KADERGRÖSSE
+    // -----------------------------------------
+
+    function pruefeKadergroesse(input) {
+
+        let wert = parseInt(input.value, 10);
+
+        if (isNaN(wert)) wert = 1;
+
+        wert = Math.max(1, Math.min(MAX_ZEILEN, wert));
+
+        input.value = wert;
+
+        return wert;
+    }
+
+    function aktualisiereSetupInfo() {
+
+        const heim = pruefeKadergroesse(inputMaxHeim);
+        const gast = pruefeKadergroesse(inputMaxGast);
+
+        document.getElementById("setup-info").textContent =
+            "Heim: " + heim + " Spieler | Gast: " + gast + " Spieler";
+    }
+
+    inputMaxHeim.addEventListener("input", aktualisiereSetupInfo);
+    inputMaxGast.addEventListener("input", aktualisiereSetupInfo);
+
+    // -----------------------------------------
+    // PLUS-MINUS-BUTTONS KADERGRÖSSE
+    // -----------------------------------------
+    
+    function aendereKader(input, wert) {
+    
+        let aktuell = parseInt(input.value, 10) || 1;
+    
+        aktuell += wert;
+    
+        aktuell = Math.max(1, Math.min(16, aktuell));
+    
+        input.value = aktuell;
+    
+        aktualisiereSetupInfo();
+    }
+    
+    document.getElementById("minus-heim")
+        .addEventListener("click", function() {
+            aendereKader(inputMaxHeim, -1);
+        });
+    
+    document.getElementById("plus-heim")
+        .addEventListener("click", function() {
+            aendereKader(inputMaxHeim, 1);
+        });
+    
+    document.getElementById("minus-gast")
+        .addEventListener("click", function() {
+            aendereKader(inputMaxGast, -1);
+        });
+    
+    document.getElementById("plus-gast")
+        .addEventListener("click", function() {
+            aendereKader(inputMaxGast, 1);
+    });
+
+    // -----------------------------------------
+    // STARTBUTTON
+    // -----------------------------------------
+
+    document.getElementById("btn-start")
+        .addEventListener("click", function() {
+
+            startScreen.classList.add("hidden");
+            setupScreen.classList.remove("hidden");
+
+            aktualisiereSetupInfo();
+        });
+
+    // -----------------------------------------
+    // SPIELERZEILE ERSTELLEN
+    // -----------------------------------------
+
+    function createPlayerRow(index, team) {
+
+        const tore = team === "heim" ? toreHeim : toreGast;
+        const namen = team === "heim" ? namenHeim : namenGast;
+
+        const row = document.createElement("div");
+        row.className = "player-row";
+
+        const input = document.createElement("input");
+
+        input.type = "text";
+        input.className = "player-input";
+        input.id = `name-${team}-${index}`;
+        input.placeholder = `Spieler ${index}`;
+        input.value = namen[index] || "";
+        input.autocomplete = "off";
+
+        input.addEventListener("input", function() {
+            namen[index] = input.value;
+            speichereDaten();
+        });
+
+        const controls = document.createElement("div");
+        controls.className = "counter-controls";
+
+        const minus = document.createElement("button");
+        minus.type = "button";
+        minus.className = "btn-counter btn-minus";
+        minus.textContent = "-";
+
+        minus.addEventListener("click", function() {
+            aendereTore(team, index, -1);
+        });
+
+        const display = document.createElement("div");
+
+        display.className =
+            "tore-display" +
+            ((tore[index] || 0) > 0 ? " has-scored" : "");
+
+        display.id = `tore-${team}-${index}`;
+        display.textContent = tore[index] || 0;
+
+        const plus = document.createElement("button");
+        plus.type = "button";
+        plus.className = "btn-counter btn-plus";
+        plus.textContent = "+";
+
+        plus.addEventListener("click", function() {
+            aendereTore(team, index, 1);
+        });
+
+        controls.append(minus, display, plus);
+        row.append(input, controls);
+
+        return row;
+    }
+
+    // -----------------------------------------
+    // MANNSCHAFTEN AUFBAUEN
+    // -----------------------------------------
+
+    function erstelleMannschaften() {
+
+        maxHeim = pruefeKadergroesse(inputMaxHeim);
+        maxGast = pruefeKadergroesse(inputMaxGast);
+
+        const containerHeim =
+            document.getElementById("players-heim");
+
+        const containerGast =
+            document.getElementById("players-gast");
+
+        containerHeim.innerHTML = "";
+        containerGast.innerHTML = "";
+
+        for (let i = 1; i <= maxHeim; i++) {
+
+            if (toreHeim[i] === undefined) toreHeim[i] = 0;
+
+            containerHeim.appendChild(
+                createPlayerRow(i, "heim")
+            );
+        }
+
+        for (let i = 1; i <= maxGast; i++) {
+
+            if (toreGast[i] === undefined) toreGast[i] = 0;
+
+            containerGast.appendChild(
+                createPlayerRow(i, "gast")
+            );
+        }
+
+        document.getElementById("info-heim").textContent =
+            "Kadergröße: " + maxHeim + " Spieler";
+
+        document.getElementById("info-gast").textContent =
+            "Kadergröße: " + maxGast + " Spieler";
+
+        berechneGesamt();
+        speichereDaten();
+    }
+
+    // -----------------------------------------
+    // SPIEL STARTEN
+    // -----------------------------------------
+
+    document.getElementById("btn-spiel-starten")
+        .addEventListener("click", function() {
+
+            maxHeim = pruefeKadergroesse(inputMaxHeim);
+            maxGast = pruefeKadergroesse(inputMaxGast);
+
+            spielGestartet = true;
+            spielBeendet = false;
+
+            erstelleMannschaften();
+
+            setupScreen.classList.add("hidden");
+            gameScreen.classList.remove("hidden");
+
+            document.getElementById("end-section")
+                .classList.remove("hidden");
+
+            document.getElementById("save-section")
+                .classList.add("hidden");
+
+            document.getElementById("save-info").textContent =
+                "Der Spielbericht kann nach Spielende gespeichert werden.";
+
+            speichereDaten();
+        });
+
+    // -----------------------------------------
+    // TORE ÄNDERN
+    // -----------------------------------------
+
+    function aendereTore(team, index, wert) {
+
+        if (!spielGestartet || spielBeendet) return;
+
+        const speicher = team === "heim" ? toreHeim : toreGast;
+
+        speicher[index] = Math.max(
+            0,
+            (speicher[index] || 0) + wert
+        );
+
+        const display = document.getElementById(
+            `tore-${team}-${index}`
+        );
+
+        display.textContent = speicher[index];
+
+        display.classList.toggle(
+            "has-scored",
+            speicher[index] > 0
+        );
+
+        speichereDaten();
+        berechneGesamt();
+    }
+
+// -----------------------------------------
+// TEAMDATEN BERECHNEN
+// -----------------------------------------
+
+function berechneTeamDaten(team, maxSpieler) {
+
+    const tore = team === "heim" ? toreHeim : toreGast;
+
+    let gesamtTore = 0;
+    let schuetzen = 0;
+
+    for (let i = 1; i <= maxSpieler; i++) {
+
+        const spielerTore = tore[i] || 0;
+
+        gesamtTore += spielerTore;
+
+        if (spielerTore > 0) {
+            schuetzen++;
+        }
+    }
+
+    return {
+        tore: gesamtTore,
+        schuetzen: schuetzen
+    };
+}
+
+// -----------------------------------------
+// HHV-ERGEBNIS BERECHNEN
+// -----------------------------------------
+
+
+function berechneGesamt() {
+
+    const heim = berechneTeamDaten("heim", maxHeim);
+    const gast = berechneTeamDaten("gast", maxGast);
+
+    // Begrenzung anhand der Kadergröße
+    const kaderGrenze = Math.max(
+        6,
+        Math.min(maxHeim, maxGast)
+    );
+
+    // Eigene Multiplikatoren
+    const multiplikatorHeim = Math.min(
+        heim.schuetzen,
+        kaderGrenze
+    );
+
+    const multiplikatorGast = Math.min(
+        gast.schuetzen,
+        kaderGrenze
+    );
+
+    // Berechnete Punkte
+    const jugendHeim =
+        heim.tore * multiplikatorHeim;
+
+    const jugendGast =
+        gast.tore * multiplikatorGast;
+
+    // Hauptergebnis
+    document.getElementById("board-jugend").textContent =
+        `${jugendHeim} : ${jugendGast}`;
+
+    // Klassisches Ergebnis
+    document.getElementById("board-klassisch").textContent =
+        `${heim.tore} : ${gast.tore}`;
+
+    // Heim: Tore und Schützen untereinander
+    document.getElementById("details-heim").innerHTML =
+        `<div>Tore: ${heim.tore}</div>
+         <div>Schützen: ${heim.schuetzen}</div>`;
+
+    // Gast: Tore und Schützen untereinander
+    document.getElementById("details-gast").innerHTML =
+        `<div>Tore: ${gast.tore}</div>
+         <div>Schützen: ${gast.schuetzen}</div>`;
+
+    // Multiplikatoren anzeigen
+    document.getElementById("common-info").textContent =
+        `Multiplikator Heim: ${multiplikatorHeim} | Multiplikator Gast: ${multiplikatorGast}`;
+}
+
+// -----------------------------------------
+// SPIEL BEENDEN
+// -----------------------------------------
+
+document.getElementById("btn-end-game")
+    .addEventListener("click", function() {
+
+        if (spielBeendet) return;
+
+        if (!confirm("Möchtest du das Spiel wirklich beenden?")) {
+            return;
+        }
+
+        spielBeendet = true;
+
+        speichereDaten();
+
+        document.getElementById("end-section")
+            .classList.add("hidden");
+
+        document.getElementById("save-section")
+            .classList.remove("hidden");
+
+        document.getElementById("save-info").textContent =
+            "Spiel beendet. Du kannst jetzt den Spielbericht speichern.";
+
+        document.querySelectorAll(".player-input").forEach(function(input) {
+            input.disabled = true;
+        });
+
+        document.querySelectorAll(".btn-counter").forEach(function(button) {
+            button.disabled = true;
+        });
+
+    });
+
+// -----------------------------------------
+// CSV-FELDER FORMATIEREN
+// -----------------------------------------
+
+function csvFeld(wert) {
+
+    return '"' +
+        String(wert).replace(/"/g, '""') +
+        '"';
+}
+
+// -----------------------------------------
+// CSV ERSTELLEN
+// -----------------------------------------
+
+function erstelleCSV() {
+
+    let csv = "\uFEFF";
+
+    csv += "Handball Jugend-Spielbericht\n";
+    csv += "Datum;" + new Date().toLocaleString("de-DE") + "\n";
+    csv += "Kadergröße Heim;" + maxHeim + "\n";
+    csv += "Kadergröße Gast;" + maxGast + "\n\n";
+
+    csv += "Spieler Heim;Tore Heim;Spieler Gast;Tore Gast\n";
+
+    const maxSpieler = Math.max(maxHeim, maxGast);
+
+    for (let i = 1; i <= maxSpieler; i++) {
+
+        const nameHeim = i <= maxHeim
+            ? (namenHeim[i] || "Spieler " + i)
+            : "";
+
+        const nameGast = i <= maxGast
+            ? (namenGast[i] || "Spieler " + i)
+            : "";
+
+        const toreH = i <= maxHeim
+            ? (toreHeim[i] || 0)
+            : "";
+
+        const toreG = i <= maxGast
+            ? (toreGast[i] || 0)
+            : "";
+
+        csv +=
+            csvFeld(nameHeim) + ";" +
+            toreH + ";" +
+            csvFeld(nameGast) + ";" +
+            toreG + "\n";
+    }
+
+    csv += "\n";
+
+    const heim = berechneTeamDaten("heim", maxHeim);
+    const gast = berechneTeamDaten("gast", maxGast);
+
+    const kaderGrenze = Math.max(
+        6,
+        Math.min(maxHeim, maxGast)
+    );
+
+    const multiplikatorHeim = Math.min(
+        heim.schuetzen,
+        kaderGrenze
+    );
+
+    const multiplikatorGast = Math.min(
+        gast.schuetzen,
+        kaderGrenze
+    );
+
+    const ergebnisHeim =
+        heim.tore * multiplikatorHeim;
+
+    const ergebnisGast =
+        gast.tore * multiplikatorGast;
+
+    csv += "Ergebnis klassisch;" +
+        heim.tore + " : " + gast.tore + "\n";
+
+    csv += "Torschützen Heim;" +
+        heim.schuetzen + "\n";
+
+    csv += "Torschützen Gast;" +
+        gast.schuetzen + "\n";
+
+    csv += "Multiplikator Heim;" +
+        multiplikatorHeim + "\n";
+
+    csv += "Multiplikator Gast;" +
+        multiplikatorGast + "\n";
+
+    csv += "HHV-Ergebnis;" +
+        ergebnisHeim + " : " +
+        ergebnisGast + "\n";
+
+    return csv;
+}
+
+// -----------------------------------------
+// CSV SPEICHERN
+// -----------------------------------------
+
+document.getElementById("btn-save")
+    .addEventListener("click", async function() {
+
+        if (!spielBeendet) {
+            alert("Bitte zuerst das Spiel beenden.");
+            return;
+        }
+
+        const csv = erstelleCSV();
+
+        const datum = new Date()
+            .toISOString()
+            .slice(0, 10);
+
+        const dateiname =
+            "Handball-Spielbericht-" + datum + ".csv";
+
+        const datei = new Blob(
+            [csv],
+            { type: "text/csv;charset=utf-8;" }
+        );
+
+        if ("showSaveFilePicker" in window) {
+
+            try {
+
+                const handle = await window.showSaveFilePicker({
+                    suggestedName: dateiname,
+                    types: [{
+                        description: "CSV-Spielbericht",
+                        accept: {
+                            "text/csv": [".csv"]
+                        }
+                    }]
+                });
+
+                const writable = await handle.createWritable();
+
+                await writable.write(datei);
+                await writable.close();
+
+                document.getElementById("save-info").textContent =
+                    "Spielbericht erfolgreich gespeichert.";
+
+                return;
+
+            } catch(e) {
+
+                if (e.name === "AbortError") return;
+
+                console.log("Dateiauswahl nicht verfügbar:", e);
+            }
+        }
+
+        const url = URL.createObjectURL(datei);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = dateiname;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(function() {
+            URL.revokeObjectURL(url);
+        }, 1000);
+
+        document.getElementById("save-info").textContent =
+            "CSV wurde zum Download bereitgestellt. Bitte im Download-Ordner speichern oder verschieben.";
+
+    });
+
+// -----------------------------------------
+// NEUES SPIEL
+// -----------------------------------------
+
+document.getElementById("btn-reset-all")
+    .addEventListener("click", function() {
+
+        if (!confirm(
+            "Wirklich alle Tore und Namen löschen und ein neues Spiel beginnen?"
+        )) {
+            return;
+        }
+
+        for (let i = 1; i <= MAX_ZEILEN; i++) {
+
+            toreHeim[i] = 0;
+            toreGast[i] = 0;
+
+            namenHeim[i] = "";
+            namenGast[i] = "";
+        }
+
+        spielBeendet = false;
+        spielGestartet = false;
+
+        maxHeim = pruefeKadergroesse(inputMaxHeim);
+        maxGast = pruefeKadergroesse(inputMaxGast);
+
+        localStorage.removeItem(SPEICHER_KEY);
+
+        gameScreen.classList.add("hidden");
+        setupScreen.classList.remove("hidden");
+
+        document.getElementById("save-section")
+            .classList.add("hidden");
+
+        document.getElementById("end-section")
+            .classList.remove("hidden");
+
+        document.getElementById("save-info").textContent =
+            "Der Spielbericht kann nach Spielende gespeichert werden.";
+
+        aktualisiereSetupInfo();
+
+    });
+
+// -----------------------------------------
+// GESPEICHERTEN SPIELSTAND WIEDERHERSTELLEN
+// -----------------------------------------
+
+ladeSpeicher();
+
+if (spielGestartet) {
+
+    erstelleMannschaften();
+
+    startScreen.classList.add("hidden");
+    setupScreen.classList.add("hidden");
+    gameScreen.classList.remove("hidden");
+
+    if (spielBeendet) {
+
+        document.getElementById("end-section")
+            .classList.add("hidden");
+
+        document.getElementById("save-section")
+            .classList.remove("hidden");
+
+        document.getElementById("save-info").textContent =
+            "Gespeichertes Spiel beendet. Spielbericht kann exportiert werden.";
+
+        document.querySelectorAll(".player-input").forEach(function(input) {
+            input.disabled = true;
+        });
+
+        document.querySelectorAll(".btn-counter").forEach(function(button) {
+            button.disabled = true;
+        });
+    }
+}
+
+// -----------------------------------------
+// AUTOMATISCHE LOKALE SICHERUNG
+// -----------------------------------------
+
+document.addEventListener("visibilitychange", function() {
+
+    if (document.visibilityState === "hidden") {
+        speichereDaten();
+    }
+});
+
+window.addEventListener("pagehide", speichereDaten);
+
+if (navigator.storage && navigator.storage.persist) {
+    navigator.storage.persist().catch(function() {});
+}
+
+aktualisiereSetupInfo();
+
+});
+
+</script>
+
+</body>
+</html>
+
